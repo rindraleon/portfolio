@@ -1,68 +1,57 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
     <title>Rindra Léon — Développeur Frontend &amp; Full-stack | Portfolio</title>
-    <meta name="description" content="Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes en TypeScript, React, Angular et Flutter." />
-    <meta name="keywords" content="Rindra Léon, développeur frontend, développeur full-stack, React, Angular, TypeScript, Flutter, portfolio, Madagascar" />
-    <meta name="author" content="Rindra Léon" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <link rel="canonical" href="https://rindraleon.dev/" />
-
+    <meta
+      name="description"
+      content="Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes en TypeScript, React, NestJS et Flutter."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#08090a" />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var stored = localStorage.getItem('portfolio-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme;
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (prefersDark) {
+            theme = 'dark';
+          } else {
+            theme = 'light';
+          }
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#08090a' : '#f6f8f6');
+        } catch (error) {
+          // Theme initialization is optional; keep the page usable if browser APIs are unavailable.
+        }
+      })();
+    </script>
+    <link rel="canonical" href="https://rindra-leon.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rindraleon.dev/" />
-    <meta property="og:title" content="Rindra Léon — Développeur Frontend &amp; Full-stack" />
-    <meta property="og:description" content="Portfolio de Rindra Léon, développeur frontend et full-stack. Applications web et mobiles en TypeScript, React, Angular et Flutter." />
-    <meta property="og:image" content="https://rindraleon.dev/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rindra Léon — Développeur Frontend &amp; Full-stack" />
-    <meta property="og:site_name" content="Rindra Léon — Portfolio" />
     <meta property="og:locale" content="fr_FR" />
-
+    <meta property="og:url" content="https://rindra-leon.vercel.app/" />
+    <meta property="og:title" content="Rindra Léon — Développeur Frontend &amp; Full-stack | Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio de Rindra Léon, développeur frontend et full-stack basé à Madagascar. Applications web et mobiles modernes."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://rindraleon.dev/" />
-    <meta name="twitter:title" content="Rindra Léon — Développeur Frontend &amp; Full-stack" />
-    <meta name="twitter:description" content="Portfolio de Rindra Léon, développeur frontend et full-stack. Applications web et mobiles en TypeScript, React, Angular et Flutter." />
-    <meta name="twitter:image" content="https://rindraleon.dev/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Rindra Léon — Développeur Frontend &amp; Full-stack" />
-
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="preconnect" href="https://raw.githubusercontent.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&display=swap"
       rel="stylesheet"
     />
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Rindra Léon",
-      "url": "https://rindraleon.dev/",
-      "jobTitle": "Développeur Frontend & Full-stack",
-      "description": "Développeur frontend et full-stack basé à Madagascar, spécialisé dans les applications web et mobiles modernes.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "MG"
-      },
-      "knowsAbout": ["TypeScript", "React", "Angular", "Flutter", "Tailwind CSS", "NestJS", "PostgreSQL"],
-      "sameAs": [
-        "https://github.com/rindraleon",
-        "https://linkedin.com/in/rindraleon"
-      ]
-    }
-    </script>
   </head>
-  <body>
+  <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

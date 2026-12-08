@@ -1,0 +1,346 @@
+﻿@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-noir-base: #08090a;
+  --color-noir-surface: #111315;
+  --color-noir-elevated: #171a1d;
+  --color-noir-border: #23272b;
+  --color-noir-text: #eceae6;
+  --color-noir-muted: #9ca3af;
+  --color-emerald-accent: #22c55e;
+  --color-emerald-glow: #4ade80;
+  --color-emerald-deep: #15803d;
+
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --page-bg: #08090a;
+  --page-fg: #eceae6;
+  --scrollbar-thumb: #27302a;
+  --card-fade: #0d0f11;
+  --footer-bg: #060708;
+  --section-alt-bg: #0b0d0f;
+  --panel-bg: #101214;
+  --hero-card-bg: rgba(13, 16, 18, 0.9);
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(8, 9, 10, 0.68) 0%,
+    rgba(8, 9, 10, 0.48) 38%,
+    rgba(8, 9, 10, 0.92) 80%,
+    #08090a 100%
+  );
+  --hero-halo: radial-gradient(
+    closest-side,
+    rgba(34, 197, 94, 0.16),
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(8, 9, 10, 0) 80%
+  );
+  color-scheme: dark;
+}
+
+html.light {
+  --page-bg: #f6f8f6;
+  --page-fg: #0b1210;
+  --scrollbar-thumb: #c7d2cb;
+  --card-fade: #f6f8f6;
+  --footer-bg: #e9ece9;
+  --section-alt-bg: #eef1ee;
+  --panel-bg: #ffffff;
+  --hero-card-bg: rgba(255, 255, 255, 0.92);
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(246, 248, 246, 0.35) 0%,
+    rgba(246, 248, 246, 0.55) 38%,
+    rgba(246, 248, 246, 0.92) 80%,
+    #f6f8f6 100%
+  );
+  --hero-halo: radial-gradient(
+    closest-side,
+    rgba(16, 185, 129, 0.16),
+    rgba(255, 255, 255, 0.5) 55%,
+    rgba(246, 248, 246, 0) 80%
+  );
+  color-scheme: light;
+
+  --color-white: #0c1512;
+  --color-zinc-100: #111827;
+  --color-zinc-200: #1f2937;
+  --color-zinc-300: #374151;
+  --color-zinc-400: #4b5563;
+  --color-zinc-500: #6b7280;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-emerald-glow: #10b981;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+li,
+blockquote {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.glass-panel {
+  background: rgba(17, 19, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #dcfce7 0%, #4ade80 48%, #22c55e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-surface {
+  background: linear-gradient(180deg, rgba(23, 26, 29, 0.85) 0%, rgba(15, 17, 19, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.card-surface:hover {
+  border-color: rgba(74, 222, 128, 0.42);
+  box-shadow: 0 0 36px rgba(34, 197, 94, 0.11);
+}
+
+.project-card-fade {
+  background-image: linear-gradient(to top, var(--card-fade), transparent, rgba(0, 0, 0, 0.25));
+}
+
+.site-background {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--page-bg);
+}
+
+.site-background::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(8, 9, 10, 0.72) 0%, rgba(8, 9, 10, 0.84) 45%, rgba(8, 9, 10, 0.94) 100%),
+    radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.12), transparent 32%),
+    radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 28%),
+    url('../assets/images/background/hero-background.webp') center / cover no-repeat;
+  pointer-events: none;
+}
+
+.site-background::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Light theme compatibility layer for the dark-first design tokens */
+html.light .bg-\[\#08090a\] {
+  background-color: var(--page-bg);
+}
+
+html.light .bg-\[\#08090a\]\/90 {
+  background-color: rgba(246, 248, 246, 0.9);
+}
+
+html.light .bg-\[\#060708\] {
+  background-color: var(--footer-bg);
+}
+
+html.light .bg-\[\#0b0d0f\],
+html.light .bg-\[\#0b0d0f\]\/70 {
+  background-color: var(--section-alt-bg);
+}
+
+html.light .bg-\[\#0b0d0f\]\/70 {
+  background-color: rgba(238, 241, 238, 0.7);
+}
+
+html.light .bg-\[\#0d0f11\] {
+  background-color: #ffffff;
+}
+
+html.light .bg-\[\#0d0f11\]\/98 {
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+html.light .bg-\[\#0d1012\]\/90 {
+  background-color: var(--hero-card-bg);
+}
+
+html.light .bg-\[\#0e1012\],
+html.light .bg-\[\#101214\] {
+  background-color: var(--panel-bg);
+}
+
+html.light .bg-\[\#101316\]\/90 {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+html.light .bg-\[\#121518\] {
+  background-color: var(--panel-bg);
+}
+
+html.light .text-\[\#eceae6\] {
+  color: var(--page-fg);
+}
+
+html.light .bg-white {
+  background-color: #ffffff;
+}
+
+html.light .border-\[\#0b0d0f\] {
+  border-color: var(--section-alt-bg);
+}
+
+html.light .ring-offset-\[\#08090a\] {
+  --tw-ring-offset-color: var(--page-bg);
+}
+
+html.light .from-\[\#0d0f11\] {
+  --tw-gradient-from: var(--card-fade);
+}
+
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(11, 18, 16, 0.08);
+}
+
+html.light .card-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 248, 246, 0.96) 100%);
+  border-color: rgba(11, 18, 16, 0.08);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+html.light .card-surface:hover {
+  border-color: rgba(5, 150, 105, 0.28);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+html.light .text-gradient-emerald {
+  background: linear-gradient(135deg, #065f46 0%, #059669 48%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .border-white\/15,
+html.light .border-white\/10,
+html.light .border-white\/8,
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.06\] {
+  border-color: rgba(11, 18, 16, 0.1);
+}
+
+html.light .bg-white\/5,
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.03\] {
+  background-color: rgba(11, 18, 16, 0.03);
+}
+
+html.light .bg-white\/10 {
+  background-color: rgba(11, 18, 16, 0.06);
+}
+
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(11, 18, 16, 0.06);
+}
+
+html.light .hover\:bg-white\/\[0\.02\]:hover {
+  background-color: rgba(11, 18, 16, 0.03);
+}
+
+html.light .hover\:text-white:hover {
+  color: #0c1512;
+}
+
+html.light .selection\:text-emerald-200::selection {
+  color: #064e3b;
+}
+
+html.light .site-background::before {
+  background:
+    linear-gradient(180deg, rgba(246, 248, 246, 0.62) 0%, rgba(246, 248, 246, 0.82) 50%, rgba(246, 248, 246, 0.94) 100%),
+    radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.1), transparent 32%),
+    radial-gradient(circle at 85% 15%, rgba(5, 150, 105, 0.08), transparent 28%),
+    url('../assets/images/background/hero-background.webp') center / cover no-repeat;
+}
+
+html.light .site-background::after {
+  background-image: linear-gradient(rgba(11, 18, 16, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 18, 16, 0.025) 1px, transparent 1px);
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

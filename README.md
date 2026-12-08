@@ -1,0 +1,52 @@
+# Portfolio Public — Front-Office (React 19 + Vite)
+
+Site vitrine professionnel de **Rindra Léon** (`https://rindra-leon.vercel.app`), conçu en dépôt Git totalement indépendant avec **exactement la même architecture technique que `portfolio-back-office`** : **React 19**, **Vite**, **TypeScript**, **Tailwind CSS 4**, **`@base-ui/react`**, **React Router DOM v7**, **TanStack Query**, **Motion (`motion/react`)** et **Sonner**.
+
+Toutes les données métier (profil, statistiques, projets vedettes, études de cas, compétences, technologies, expériences, formations/certifications, services, méthode, témoignages, clients, CV PDF et paramètres SEO) proviennent dynamiquement de l’API REST NestJS (`/api/v1`).
+
+---
+
+## Architecture (alignée sur `portfolio-back-office`)
+
+```text
+src/
+├── api/http.ts                 # Client fetch unifié + ApiError
+├── services/index.ts           # Services API typés (profile, projects, settings, contact...)
+├── types/index.ts              # Modèles TypeScript métier
+├── hooks/useSeo.ts             # SEO dynamique (<title>, meta, canonical, OG, Twitter, JSON-LD)
+├── lib/utils.ts                # Helpers (cn, normalizeMediaUrl)
+├── styles/index.css            # Design system sombre + accent vert émeraude (Tailwind CSS 4)
+├── components/
+│   ├── Layout/Layout.tsx       # Navigation sticky, mobile menu, skip-link, footer
+│   ├── common/                 # MotionPrimitives, LoadingState, ProjectCard, ProjectsExplorer, Lightbox Base UI
+│   └── sections/               # Hero, Compétences & Tech, Parcours, À propos & Services, Contact
+└── pages/                      # HomePage, ProjectsPage, ProjectDetailPage, NotFoundPage
+```
+
+---
+
+## Routes
+
+| Route | Description |
+| :--- | :--- |
+| `/` | Accueil complet : Hero, Projets vedettes, Compétences & Technologies, Expériences & Formations/Certifications, À propos, Services, Méthode, Témoignages, Contact & CV |
+| `/projets` | Catalogue complet des projets publiés avec filtres combinables (catégorie, technologie, recherche en temps réel) |
+| `/projets/:slug` | Étude de cas complète : contexte, problématique, objectifs, architecture, technologies, fonctionnalités, galerie lightbox (`@base-ui/react`), résultats, liens GitHub/Démo/Docs |
+
+---
+
+## Installation & Démarrage
+
+```bash
+cp .env.example .env
+npm install
+npm run dev        # Serveur développement Vite sur http://0.0.0.0:3000 (proxy /api -> 127.0.0.1:4000)
+npm run typecheck  # Vérification TypeScript stricte
+npm run lint       # ESLint (0 erreur)
+npm test           # Tests Vitest + Testing Library
+npm run build      # Build production Vite (dist/)
+```
+
+### Déploiement Vercel / Docker
+- **Vercel** (`https://rindra-leon.vercel.app`) : `vercel.json` inclus (rewrites SPA + headers de sécurité). Définir `VITE_API_BASE_URL=https://votre-api/api/v1` et `VITE_SITE_URL=https://rindra-leon.vercel.app`.
+- **Docker** : `Dockerfile` multi-stage + `nginx.conf` SPA inclus.
